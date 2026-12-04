@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import 'dotenv/config'
+import mongoose from "mongoose";
 
 const app = express()
 const PORT = 3000
@@ -55,7 +57,18 @@ app.post('/expenses', (req,res)=>{
     res.status(201).json(newExpense)
 })
 
-app.listen(PORT, ()=>{
+/* app.listen(PORT, ()=>{
     console.log(`App running on http://localhost:${PORT}`)
 })
- 
+  */
+
+mongoose.connect(process.env.MONGO_URI)
+.then(()=>{
+    console.log(`MongoDB connected`)
+    app.listen(PORT, ()=>{
+        console.log(`App running on http://localhost:${PORT}`);
+    })
+}).catch(err=>{
+    console.log(`MongoDB connection failed`, err.message)
+    process.exit(1)
+})
