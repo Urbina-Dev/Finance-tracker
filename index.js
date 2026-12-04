@@ -1,13 +1,21 @@
 import express from "express";
+import cors from "cors";
 
 const app = express()
 const PORT = 3000
+app.use(cors())
 app.use(express.json())
 
-let expenses = []
-let nextId = 1
+// Temporary seed data. Remove it when MongoDB is connected.
+let expenses = [
+  { id: 1, description: 'Tacos', amount: 85, category: 'food' },
+  { id: 2, description: 'Metro card', amount: 200, category: 'transport' },
+  { id: 3, description: 'Electricity', amount: 540, category: 'home' },
+];
+let nextId = 4; 
 
 app.get('/expenses', (req,res)=>{
+    //res.status(400).json({error:'ERROOOOOR AAAA'})
     res.json(expenses)
 })
 app.get('/expenses/:id', (req,res)=>{
@@ -38,7 +46,7 @@ app.put('/expenses/:id', (req,res)=>{
 })
 app.post('/expenses', (req,res)=>{
     const {description, amount, category} = req.body
-
+    console.log(req.body)
     if(!description || typeof amount !== 'number' || amount<=0) {
         return res.status(400).json({error:'Description and amount (bigger than 0) are required'})
     }
@@ -50,3 +58,4 @@ app.post('/expenses', (req,res)=>{
 app.listen(PORT, ()=>{
     console.log(`App running on http://localhost:${PORT}`)
 })
+ 
